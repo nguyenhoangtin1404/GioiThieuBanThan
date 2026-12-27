@@ -11,12 +11,15 @@ export interface Props {
   description?: string;
   // Preview image for link shares (Zalo, Facebook…), a path under public/
   ogImage?: string;
+  // Optional JSON-LD structured data object(s) injected into <head>
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
 const {
   title = 'Nguyễn Hoàng Tín — Technical Lead · Full‑Stack Developer',
   description = 'Portfolio và CV online của Nguyễn Hoàng Tín',
-  ogImage = '/og-image.png'
+  ogImage = '/og-image.png',
+  jsonLd
 } = Astro.props;
 
 // Get initial language (server-side)
@@ -65,6 +68,10 @@ const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
     
     <link rel="icon" href="/avatar-180.png" type="image/png" />
     <link rel="apple-touch-icon" href="/avatar-180.png" />
+
+    {jsonLd && (Array.isArray(jsonLd) ? jsonLd : [jsonLd]).map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
+    ))}
 
     {import.meta.env.PROD && (
       <>

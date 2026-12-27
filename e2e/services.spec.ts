@@ -32,19 +32,19 @@ test.describe('translations', () => {
     const en = load('en');
     expect(vi.services, 'vi.services').toBeTruthy();
     expect(keyPaths(en.services).sort()).toEqual(keyPaths(vi.services).sort());
-    expect(vi.services.items.map((i: any) => i.id)).toEqual(['website', 'management', 'automation']);
-    expect(vi.services.items.map((i: any) => i.price)).toEqual(['Từ 5 triệu', 'Từ 15 triệu', 'Từ 5 triệu']);
+    expect(vi.services.items.map((i: any) => i.id)).toEqual(['automation', 'management', 'rescue', 'maintenance']);
+    expect(vi.services.items.map((i: any) => i.price)).toEqual([
+      'Từ 6–15 triệu VND',
+      'Từ 20 triệu VND',
+      'Từ 10 triệu / đợt hoặc theo tháng',
+      '2–5 triệu VND / tháng'
+    ]);
     expect(vi.services.process.steps).toHaveLength(4);
     expect(vi.services.whyMe.points).toHaveLength(4);
     expect(vi.services.faq.items).toHaveLength(5);
     // Copy fixed by the spec, verbatim
     expect(vi.services.process.steps.map((st: any) => st.title)).toEqual([
       'Trao đổi miễn phí', 'Báo giá & đề xuất rõ ràng', 'Làm & cập nhật tiến độ hằng tuần', 'Bàn giao, hướng dẫn sử dụng, bảo hành'
-    ]);
-    expect(vi.services.items.map((i: any) => i.benefits)).toEqual([
-      ['Giao diện đẹp trên điện thoại', 'Khách tìm thấy trên Google', 'Nút gọi / Zalo / bản đồ', 'Tự sửa nội dung được'],
-      ['Quản lý đơn, kho, khách hàng tại một chỗ', 'Dùng trên điện thoại và máy tính', 'Báo cáo doanh thu', 'Phân quyền nhân viên'],
-      ['Chatbot trả lời khách 24/7', 'Tự động hóa việc lặp lại (nhập liệu, báo cáo, nhắc việc)', 'Kết nối các công cụ đang dùng']
     ]);
     expect(vi.services.whyMe.points).toEqual([
       '9+ năm, hệ thống lớn cho khu vực công & y tế', 'Làm việc trực tiếp, không qua trung gian', 'Giá rõ ràng trước khi bắt đầu', 'Hỗ trợ sau bàn giao'
@@ -58,7 +58,11 @@ test.describe('translations', () => {
     for (const claim of ['domain', 'hosting', 'deposit', 'free 3-month', 'for free during', 'quote are free']) {
       expect(enText, claim).not.toContain(claim);
     }
-    // Phase 1 polish content
+    // Software management package must not target small cafés/shops
+    const mgmtVi = vi.services.items.find((i: any) => i.id === 'management');
+    expect(JSON.stringify(mgmtVi).toLowerCase()).not.toContain('quán cà phê');
+    expect(JSON.stringify(mgmtVi).toLowerCase()).not.toContain('cửa hàng nhỏ');
+    // Trust stats
     expect(vi.services.trust).toEqual([
       { value: '9+ năm', label: 'xây dựng hệ thống' },
       { value: '10.000+', label: 'cán bộ dùng iOffice' },
@@ -66,19 +70,14 @@ test.describe('translations', () => {
     ]);
     expect(en.services.trust.map((t: any) => t.value)).toEqual(['9+ years', '10,000+', '3 min → 60 s']);
     const featured = [
-      { projectId: 'to-lua-eakar', serviceId: 'website' }, { projectId: 'solo-cafe-order', serviceId: 'management' },
-      { projectId: 'dsf-hospital-suite', serviceId: 'management' }, { projectId: 'igate', serviceId: 'automation' }
+      { projectId: 'ioffice', serviceId: 'management' }, { projectId: 'dsf-hospital-suite', serviceId: 'management' },
+      { projectId: 'igate', serviceId: 'automation' }, { projectId: 'solo-cafe-order', serviceId: 'management' }
     ];
     expect(vi.services.featured).toEqual(featured);
     expect(en.services.featured).toEqual(featured);
-    expect(vi.services.items.map((i: any) => i.fit)).toEqual([
-      'cửa hàng, quán, doanh nghiệp cần có mặt trên Google',
-      'quán cà phê, cửa hàng, cơ sở dịch vụ có đơn hàng mỗi ngày',
-      'đội ngũ đang mất thời gian cho việc lặp lại'
-    ]);
-    expect(vi.services.items.map((i: any) => !!i.featured)).toEqual([false, true, false]);
-    expect(vi.services.labels).toMatchObject({ featuredTitle: 'Dự án tiêu biểu', fit: 'Phù hợp với', askCard: 'Hỏi giá gói này qua Zalo', popular: 'Phổ biến', call: 'Gọi', photoAlt: 'Nguyễn Hoàng Tín' });
-    expect(en.services.labels).toMatchObject({ featuredTitle: 'Featured work', fit: 'Good for', askCard: 'Ask about this on Zalo', popular: 'Popular', call: 'Call', photoAlt: 'Nguyen Hoang Tin' });
+    expect(vi.services.items.map((i: any) => !!i.featured)).toEqual([true, false, false, false]);
+    expect(vi.services.labels).toMatchObject({ featuredTitle: 'Hệ thống & Dự án tiêu biểu', fit: 'Phù hợp với', askCard: 'Tư vấn gói này qua Zalo', popular: 'Đề xuất', addon: 'Gói bổ trợ', call: 'Gọi', photoAlt: 'Nguyễn Hoàng Tín' });
+    expect(en.services.labels).toMatchObject({ featuredTitle: 'Featured systems & work', fit: 'Good for', askCard: 'Ask about this on Zalo', popular: 'Recommended', addon: 'Add-on', call: 'Call', photoAlt: 'Nguyen Hoang Tin' });
     expect(vi.services.labels.cv).toBe('Xem hồ sơ năng lực');
     expect(en.services.labels.cv).toBe('View profile');
     // The home page (the CV) carries nothing about the services page
@@ -91,10 +90,16 @@ test.describe('services page', () => {
   const vi = (p: Page) => p.locator('[data-lang-block="vi"]');
   const en = (p: Page) => p.locator('[data-lang-block="en"]');
 
-  test('three services with prices (vi)', async ({ page }) => {
+  test('four services with prices (vi)', async ({ page }) => {
     await gotoReady(page, '/dich-vu/?lang=vi');
-    await expect(vi(page).locator('.svc-card')).toHaveCount(3);
-    await expect(vi(page).locator('.svc-price')).toHaveText(['Từ 5 triệu', 'Từ 15 triệu', 'Từ 5 triệu']);
+    await expect(vi(page).locator('.svc-card')).toHaveCount(4);
+    await expect(vi(page).locator('.svc-price')).toHaveText([
+      'Từ 6–15 triệu VND',
+      'Từ 20 triệu VND',
+      'Từ 10 triệu / đợt hoặc theo tháng',
+      '2–5 triệu VND / tháng'
+    ]);
+    await expect(vi(page).locator('.svc-pricing-note')).toContainText('8 triệu VND');
     await expect(vi(page).locator('h1')).toBeVisible();
   });
 
@@ -170,7 +175,7 @@ test.describe('services page matches the home style', () => {
     await gotoReady(page, '/dich-vu/?lang=vi');
     const vi = page.locator('[data-lang-block="vi"]');
     await expect(vi.locator('.svc-hero .svc-badge')).toHaveText(load('vi').services.labels.badge);
-    await expect(vi.locator('.svc-card > .svc-glyph svg')).toHaveCount(3);
+    await expect(vi.locator('.svc-card > .svc-glyph svg')).toHaveCount(4);
   });
 });
 
@@ -277,11 +282,9 @@ test.describe('polish: featured', () => {
     await gotoReady(page, '/dich-vu/?lang=vi');
     const cards = vi(page).locator('a.svc-featured-card');
     await expect(cards).toHaveCount(4);
-    expect(await cards.evaluateAll((as) => as.map((a) => a.getAttribute('data-project-id')))).toEqual(['to-lua-eakar', 'solo-cafe-order', 'dsf-hospital-suite', 'igate']);
-    expect(await cards.evaluateAll((as) => as.map((a) => a.getAttribute('href')))).toEqual(['https://totam.up.railway.app/', '/projects/solo-cafe-order/?lang=vi', '/projects/dsf-hospital-suite/?lang=vi', '/projects/igate/?lang=vi']);
-    await expect(cards.first()).toHaveAttribute('rel', 'noopener noreferrer');
-    await expect(cards.first()).toHaveAttribute('target', '_blank');
-    await expect(cards.nth(1)).not.toHaveAttribute('target', '_blank');
+    expect(await cards.evaluateAll((as) => as.map((a) => a.getAttribute('data-project-id')))).toEqual(['ioffice', 'dsf-hospital-suite', 'igate', 'solo-cafe-order']);
+    expect(await cards.evaluateAll((as) => as.map((a) => a.getAttribute('href')))).toEqual(['/projects/ioffice/?lang=vi', '/projects/dsf-hospital-suite/?lang=vi', '/projects/igate/?lang=vi', '/projects/solo-cafe-order/?lang=vi']);
+    await expect(cards.first()).not.toHaveAttribute('target', '_blank');
   });
 
   test('images are lazy, described and size-reserved', async ({ page }) => {
@@ -322,21 +325,22 @@ test.describe('polish: cards', () => {
 
   test('fit line, check glyphs and ask button on every card', async ({ page }) => {
     await gotoReady(page, '/dich-vu/?lang=vi');
-    await expect(vi(page).locator('.svc-card .svc-fit')).toHaveCount(3);
-    await expect(vi(page).locator('[data-service-id="website"] .svc-fit')).toContainText('cửa hàng, quán, doanh nghiệp cần có mặt trên Google');
-    await expect(vi(page).locator('.svc-card .svc-benefits .svc-glyph')).toHaveCount(11);
+    await expect(vi(page).locator('.svc-card .svc-fit')).toHaveCount(4);
+    await expect(vi(page).locator('[data-service-id="automation"] .svc-fit')).toContainText('nhập liệu, làm báo cáo, trực tin nhắn');
+    await expect(vi(page).locator('.svc-card .svc-benefits .svc-glyph')).toHaveCount(13);
     const ask = vi(page).locator('.svc-card a.svc-ask');
-    await expect(ask).toHaveCount(3);
+    await expect(ask).toHaveCount(4);
     for (const a of await ask.all()) {
       await expect(a).toHaveAttribute('href', 'https://zalo.me/84856694766');
-      await expect(a).toHaveText('Hỏi giá gói này qua Zalo');
+      await expect(a).toHaveText('Tư vấn gói này qua Zalo');
     }
   });
 
-  test('management is marked popular', async ({ page }) => {
+  test('automation is marked recommended and maintenance is marked add-on', async ({ page }) => {
     await gotoReady(page, '/dich-vu/?lang=vi');
     await expect(vi(page).locator('.svc-card--popular')).toHaveCount(1);
-    await expect(vi(page).locator('[data-service-id="management"] .svc-popular')).toHaveText('Phổ biến');
+    await expect(vi(page).locator('[data-service-id="automation"] .svc-popular')).toHaveText('Đề xuất');
+    await expect(vi(page).locator('[data-service-id="maintenance"] .svc-addon')).toHaveText('Gói bổ trợ');
   });
 
   test('English switch covers the new copy', async ({ page }) => {
@@ -344,8 +348,9 @@ test.describe('polish: cards', () => {
     await page.locator('.svc-topbar .svc-lang[data-lang="en"]').click();
     const en = page.locator('[data-lang-block="en"]');
     await expect(en.locator('.svc-trust-value').first()).toHaveText('9+ years');
-    await expect(en.locator('[data-service-id="management"] .svc-popular')).toHaveText('Popular');
-    await expect(en.locator('h2.svc-title', { hasText: 'Featured work' })).toBeVisible();
+    await expect(en.locator('[data-service-id="automation"] .svc-popular')).toHaveText('Recommended');
+    await expect(en.locator('[data-service-id="maintenance"] .svc-addon')).toHaveText('Add-on');
+    await expect(en.locator('h2.svc-title', { hasText: 'Featured systems & work' })).toBeVisible();
     await expect(en.locator('.svc-card a.svc-ask').first()).toHaveText('Ask about this on Zalo');
   });
 });
@@ -389,6 +394,7 @@ test.describe('polish: mobile', () => {
     await page.waitForTimeout(200);
     const bar = (await page.locator('.svc-contact-bar').boundingBox())!;
     for (const b of await vi(page).locator('.svc-cta a').all()) {
+      if (!(await b.isVisible())) continue;
       const box = (await b.boundingBox())!;
       expect(box.y + box.height, 'CTA above the bar').toBeLessThanOrEqual(bar.y);
     }
@@ -461,7 +467,7 @@ test.describe('polish: layout details', () => {
 
   test('popular chip never covers the card title', async ({ page }) => {
     await gotoReady(page, '/dich-vu/?lang=vi');
-    const card = vi(page).locator('[data-service-id="management"]');
+    const card = vi(page).locator('[data-service-id="automation"]');
     const chip = (await card.locator('.svc-popular').boundingBox())!;
     const title = (await card.locator('> h2').boundingBox())!;
     const overlap = chip.x < title.x + title.width && title.x < chip.x + chip.width && chip.y < title.y + title.height && title.y < chip.y + chip.height;
@@ -471,7 +477,7 @@ test.describe('polish: layout details', () => {
   test('mobile card: icon beside a left-aligned title', async ({ page, isMobile }) => {
     test.skip(!isMobile, 'mobile layout');
     await gotoReady(page, '/dich-vu/?lang=vi');
-    const card = vi(page).locator('[data-service-id="website"]');
+    const card = vi(page).locator('[data-service-id="rescue"]');
     const glyph = (await card.locator('> .svc-glyph').boundingBox())!;
     const title = (await card.locator('> h2').boundingBox())!;
     expect(Math.abs((glyph.y + glyph.height / 2) - (title.y + title.height / 2)), 'same row').toBeLessThan(8);
@@ -544,10 +550,10 @@ test.describe('separate audiences', () => {
     await expect(page.locator('.svc-topbar a.svc-cv')).toHaveText('Xem hồ sơ năng lực');
   });
 
-  test('"see past work" stays on the page', async ({ page }) => {
+  test('secondary CTA jumps to the rescue package on the page', async ({ page }) => {
     await gotoReady(page, '/dich-vu/?lang=vi');
-    await expect(page.locator('[data-lang-block="vi"] .svc-hero a.svc-projects')).toHaveAttribute('href', '#du-an-tieu-bieu-vi');
-    await expect(page.locator('[data-lang-block="vi"] section#du-an-tieu-bieu-vi')).toHaveCount(1);
+    await expect(page.locator('[data-lang-block="vi"] .svc-hero a.svc-projects')).toHaveAttribute('href', '#goi-cuu-ho-vi');
+    await expect(page.locator('[data-lang-block="vi"] article#goi-cuu-ho-vi[data-service-id="rescue"]')).toHaveCount(1);
     // Ids must be unique: both languages are rendered
     const ids = await page.locator('[id]').evaluateAll((els) => els.map((e) => e.id));
     expect(ids.length).toBe(new Set(ids).size);
@@ -578,10 +584,11 @@ test('hero text stays inside the screen on phones', async ({ page, isMobile }) =
 });
 
 test.describe('codex review fixes', () => {
-  test('English "see past projects" scrolls to the English featured work', async ({ page }) => {
+  test('English secondary CTA scrolls to the English rescue package', async ({ page }) => {
     await gotoReady(page, '/dich-vu/?lang=en');
+    await expect(page.locator('[data-lang-block="en"] .svc-hero a.svc-projects')).toHaveAttribute('href', '#goi-cuu-ho-en');
     await page.locator('[data-lang-block="en"] .svc-hero a.svc-projects').click();
-    await expect(page.locator('[data-lang-block="en"] .svc-featured')).toBeInViewport();
+    await expect(page.locator('[data-lang-block="en"] article#goi-cuu-ho-en[data-service-id="rescue"]')).toBeInViewport();
   });
 
   test('a shared ?lang=en link keeps English on the project pages', async ({ page }) => {
@@ -596,27 +603,37 @@ test.describe('codex review fixes', () => {
 });
 
 test.describe('case study', () => {
-  const project = (lang: string) => load(lang).projects.items.find((p: any) => p.id === 'solo-cafe-order');
+  const project = (lang: string, id: string) => load(lang).projects.items.find((p: any) => p.id === id);
 
   for (const lang of ['vi', 'en'] as const) {
-    test(`Vibe Cafe told from the project data (${lang})`, async ({ page }) => {
-      const p = project(lang);
+    test(`three case study cards with consistent Problem/Solution/Result (${lang})`, async ({ page }) => {
+      const cafe = project(lang, 'solo-cafe-order');
+      const ioffice = project(lang, 'ioffice');
       const cs = load(lang).services.caseStudy;
       await gotoReady(page, `/dich-vu/?lang=${lang}`);
       const s = page.locator(`[data-lang-block="${lang}"] section.svc-case`);
-      await expect(s.locator('h2')).toHaveText(cs.title);
-      // Honest framing: a demo the owner built, so benefits and no business results
-      await expect(s.locator('.svc-case-tag')).toHaveText(cs.tag);
-      await expect(s.locator('.svc-case-problem')).toHaveText(p.problem);
-      await expect(s.locator('.svc-case-solution li')).toHaveText(p.tasks);
-      await expect(s.locator('.svc-case-impact')).toHaveText(p.impact);
-      await expect(s.locator('a.svc-case-demo')).toHaveAttribute('href', p.links.demo);
-      await expect(s.locator('a.svc-case-demo')).toHaveAttribute('target', '_blank');
-      await expect(s.locator('a.svc-case-demo')).toHaveAttribute('rel', 'noopener noreferrer');
-      await expect(s.locator('a.svc-case-detail')).toHaveAttribute('href', `/projects/solo-cafe-order/?lang=${lang}`);
-      await expect(s.locator('a.svc-case-ask')).toHaveAttribute('href', 'https://zalo.me/84856694766');
-      await expect(s.locator('a.svc-case-ask')).toHaveText(cs.ask);
-      const shots = s.locator('figure img');
+      await expect(s.locator('h2')).toHaveText(cs.sectionTitle);
+      await expect(s.locator('.svc-case-card')).toHaveCount(3);
+
+      // Card 1: real public enterprise proof (VNPT iOffice)
+      const c1 = s.locator('[data-case-id="ioffice"]');
+      await expect(c1.locator('.svc-case-problem')).toHaveText(ioffice.problem);
+      await expect(c1.locator('.svc-case-impact')).toHaveText(ioffice.impact);
+      await expect(c1.locator('a.svc-case-detail')).toHaveAttribute('href', `/projects/ioffice/?lang=${lang}`);
+
+      // Card 2: honest demo (Vibe Cafe Order)
+      const c2 = s.locator('[data-case-id="solo-cafe-order"]');
+      await expect(c2.locator('.svc-case-tag')).toHaveText(cs.cards[1].tag);
+      await expect(c2.locator('.svc-case-problem')).toHaveText(cafe.problem);
+      await expect(c2.locator('.svc-case-solution li')).toHaveText(cafe.tasks);
+      await expect(c2.locator('.svc-case-impact')).toHaveText(cafe.impact);
+      await expect(c2.locator('a.svc-case-demo')).toHaveAttribute('href', cafe.links.demo);
+      await expect(c2.locator('a.svc-case-demo')).toHaveAttribute('target', '_blank');
+      await expect(c2.locator('a.svc-case-demo')).toHaveAttribute('rel', 'noopener noreferrer');
+      await expect(c2.locator('a.svc-case-detail')).toHaveAttribute('href', `/projects/solo-cafe-order/?lang=${lang}`);
+      await expect(c2.locator('a.svc-case-ask')).toHaveAttribute('href', 'https://zalo.me/84856694766');
+      await expect(c2.locator('a.svc-case-ask')).toHaveText(cs.ask);
+      const shots = c2.locator('figure img');
       await expect(shots).toHaveCount(3);
       for (const img of await shots.all()) {
         await expect(img).toHaveAttribute('loading', 'lazy');
@@ -624,9 +641,27 @@ test.describe('case study', () => {
         await expect(img).toHaveAttribute('height', /\d+/);
         expect((await img.getAttribute('alt'))!.length).toBeGreaterThan(0);
       }
-      await expect(s.locator('figcaption')).toHaveText(cs.shots.map((x: any) => x.caption));
+      await expect(c2.locator('figcaption')).toHaveText(cs.cards[1].shots.map((x: any) => x.caption));
+
+      // Card 3: SME automation slot
+      const c3 = s.locator('[data-case-id="sme-automation-slot"]');
+      await expect(c3.locator('.svc-case-impact')).toHaveText(
+        lang === 'vi'
+          ? 'Số liệu chi tiết theo từng bài toán được chia sẻ trực tiếp khi trao đổi.'
+          : 'Detailed metrics for similar projects are shared directly during consultation.'
+      );
     });
   }
+
+  test('quick-inquiry guide and desktop alt contacts', async ({ page, isMobile }) => {
+    await gotoReady(page, '/dich-vu/?lang=vi');
+    const vi = page.locator('[data-lang-block="vi"]');
+    await expect(vi.locator('.svc-inquiry-list li')).toHaveCount(3);
+    if (!isMobile) {
+      await expect(vi.locator('.svc-cta-alt a[href="mailto:tinnh.pyn@gmail.com"]')).toBeVisible();
+      await expect(vi.locator('.svc-cta-alt a[href="https://t.me/tinnh94"]')).toBeVisible();
+    }
+  });
 
   test('sits right after the featured work', async ({ page }) => {
     await gotoReady(page, '/dich-vu/?lang=vi');
@@ -636,7 +671,7 @@ test.describe('case study', () => {
 
   test('no result claims in the case study copy', () => {
     // Everything the section shows: its own labels and the project text it reads
-    const shown = (lang: string) => JSON.stringify([load(lang).services.caseStudy, project(lang)]).toLowerCase();
+    const shown = (lang: string) => JSON.stringify([load(lang).services.caseStudy, project(lang, 'solo-cafe-order')]).toLowerCase();
     for (const claim of ['%', 'doanh thu tăng', 'tăng doanh thu', 'khách hàng thật']) expect(shown('vi'), claim).not.toContain(claim);
     for (const claim of ['%', 'revenue', 'real client', 'increased sales']) expect(shown('en'), claim).not.toContain(claim);
   });

@@ -1,8 +1,11 @@
 ---
 import { CONTACT } from '../config/contact';
 
-// One worked example for clients: the problem, solution and benefit come from
-// projects.items, so the case study never drifts from the project page.
+// Three case study cards with consistent Problem -> Solution -> Result structure.
+// Cards with a projectId pull problem, solution (tasks), result (impact), and links
+// directly from projects.items so copy never drifts from the project detail pages.
+// TODO: Replace the `sme-automation-slot` placeholder `[Điền số liệu thực tế]` / `[Insert real metric]`
+// in src/i18n/translations/{vi,en}.json with real verified SME automation metrics when available.
 interface Shot {
   src: string;
   width: number;
@@ -10,18 +13,27 @@ interface Shot {
   caption: string;
 }
 
+interface CaseStudyCard {
+  id: string;
+  projectId?: string;
+  tag: string;
+  title: string;
+  problem: string;
+  solution: string[];
+  result: string;
+  shots?: Shot[];
+}
+
 interface Props {
   caseStudy: {
-    projectId: string;
-    title: string;
-    tag: string;
-    problem: string;
-    solution: string;
-    impact: string;
+    sectionTitle: string;
+    problemLabel: string;
+    solutionLabel: string;
+    resultLabel: string;
     demo: string;
     detail: string;
     ask: string;
-    shots: Shot[];
+    cards: CaseStudyCard[];
   };
   projects: any[];
   projectIdsWithDetail: string[];
@@ -29,58 +41,95 @@ interface Props {
 }
 
 const { caseStudy: cs, projects, projectIdsWithDetail, lang } = Astro.props;
-const project = projects.find((p) => p.id === cs?.projectId);
 const CHECK = '<path d="m5 12.5 4.5 4.5L19 7.5"/>';
+
+const resolvedCards = (cs?.cards || []).map((card) => {
+  const project = card.projectId ? projects.find((p) => p.id === card.projectId) : null;
+  return {
+    ...card,
+    project,
+    problem: project?.problem || card.problem,
+    solution: project?.tasks || card.solution || [],
+    result: project?.impact || card.result,
+    demoHref: project?.links?.demo || null,
+    detailHref: project && projectIdsWithDetail.includes(project.id) ? `/projects/${project.id}/?lang=${lang}` : null,
+    shots: card.shots || []
+  };
+});
 ---
 
-{project && (
-  <section class="svc-case">
-    <div class="svc-case-text">
-      <span class="svc-case-tag">{cs.tag}</span>
-      <h2 class="svc-title">{cs.title}</h2>
+{resolvedCards.length > 0 && (
+  <section class="svc-case" id={`case-study-${lang}`}>
+    <h2 class="svc-title">{cs.sectionTitle}</h2>
+    <div class="svc-case-list">
+      {resolvedCards.map((card) => (
+        <article
+          class={card.shots.length > 0 ? 'svc-case-card svc-case-card--with-shots' : 'svc-case-card'}
+          data-case-id={card.id}
+        >
+          <div class="svc-case-text">
+            <span class="svc-case-tag">{card.tag}</span>
+            <h3 class="svc-case-heading">{card.title}</h3>
 
-      <h3>{cs.problem}</h3>
-      <p class="svc-case-problem">{project.problem}</p>
+            <h4>{cs.problemLabel}</h4>
+            <p class="svc-case-problem">{card.problem}</p>
 
-      <h3>{cs.solution}</h3>
-      <ul class="svc-case-solution">
-        {project.tasks.map((t: string) => (
-          <li>
-            <span class="svc-case-check">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={CHECK} />
-            </span>
-            <span>{t}</span>
-          </li>
-        ))}
-      </ul>
+            <h4>{cs.solutionLabel}</h4>
+            <ul class="svc-case-solution">
+              {card.solution.map((t: string) => (
+                <li>
+                  <span class="svc-case-check">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={CHECK} />
+                  </span>
+                  <span>{t}</span>
+                </li>
+              ))}
+            </ul>
 
-      <h3>{cs.impact}</h3>
-      <p class="svc-case-impact">{project.impact}</p>
+            <h4>{cs.resultLabel}</h4>
+            <p class="svc-case-impact">{card.result}</p>
 
-      <div class="svc-case-actions">
-        <a class="svc-case-ask" href={CONTACT.zaloHref} target="_blank" rel="noopener noreferrer">{cs.ask}</a>
-        {project.links?.demo && (
-          <a class="svc-case-link svc-case-demo" href={project.links.demo} target="_blank" rel="noopener noreferrer">{cs.demo} ↗</a>
-        )}
-        {projectIdsWithDetail.includes(project.id) && (
-          <a class="svc-case-link svc-case-detail" href={`/projects/${project.id}/?lang=${lang}`}>{cs.detail} →</a>
-        )}
-      </div>
-    </div>
+            <div class="svc-case-actions">
+              <a class="svc-case-ask" href={CONTACT.zaloHref} target="_blank" rel="noopener noreferrer">{cs.ask}</a>
+              {card.demoHref && (
+                <a class="svc-case-link svc-case-demo" href={card.demoHref} target="_blank" rel="noopener noreferrer">{cs.demo} ↗</a>
+              )}
+              {card.detailHref && (
+                <a class="svc-case-link svc-case-detail" href={card.detailHref}>{cs.detail} →</a>
+              )}
+            </div>
+          </div>
 
-    <div class="svc-case-shots">
-      {cs.shots.map((shot) => (
-        <figure>
-          <img src={shot.src} width={shot.width} height={shot.height} loading="lazy" decoding="async" alt={`${project.name}: ${shot.caption}`} />
-          <figcaption>{shot.caption}</figcaption>
-        </figure>
+          {card.shots.length > 0 && (
+            <div class="svc-case-shots">
+              {card.shots.map((shot) => (
+                <figure>
+                  <img src={shot.src} width={shot.width} height={shot.height} loading="lazy" decoding="async" alt={`${card.project?.name || card.title}: ${shot.caption}`} />
+                  <figcaption>{shot.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
+        </article>
       ))}
     </div>
   </section>
 )}
 
 <style>
-  .svc-case {
+  .svc-case-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .svc-case-card {
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border-radius: var(--radius-lg);
+    background: var(--surface-weak);
+  }
+
+  .svc-case-card--with-shots {
     display: grid;
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     gap: clamp(1.5rem, 4vw, 3rem);
@@ -92,15 +141,21 @@ const CHECK = '<path d="m5 12.5 4.5 4.5L19 7.5"/>';
     margin-bottom: 0.75rem;
     padding: 0.3rem 0.85rem;
     border-radius: 999px;
-    background: var(--surface-weak);
-    color: var(--muted);
+    background: rgba(14, 165, 233, 0.12);
+    color: #0369a1;
     font-size: 0.85rem;
     font-weight: 600;
   }
 
-  .svc-case h3 {
-    margin: 1.25rem 0 0.4rem;
-    font-size: 1.05rem;
+  .svc-case-heading {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+    color: var(--text);
+  }
+
+  .svc-case h4 {
+    margin: 1rem 0 0.35rem;
+    font-size: 1rem;
     color: var(--text);
   }
 
@@ -149,7 +204,7 @@ const CHECK = '<path d="m5 12.5 4.5 4.5L19 7.5"/>';
     flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem 1.25rem;
-    margin-top: 1.5rem;
+    margin-top: 1.25rem;
   }
 
   /* The page's primary pill (Services .svc-btn--primary); scoped styles do not reach here */
@@ -222,7 +277,7 @@ const CHECK = '<path d="m5 12.5 4.5 4.5L19 7.5"/>';
   }
 
   @media (max-width: 767px) {
-    .svc-case {
+    .svc-case-card--with-shots {
       grid-template-columns: minmax(0, 1fr);
     }
 

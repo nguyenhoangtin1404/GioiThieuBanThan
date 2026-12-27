@@ -356,89 +356,103 @@
   },
   "services": {
     "meta": {
-      "title": "Dịch vụ làm website, phần mềm quản lý, tự động hóa cho doanh nghiệp nhỏ | Nguyễn Hoàng Tín",
-      "description": "Website, phần mềm quản lý bán hàng và tự động hóa bằng AI cho cửa hàng, doanh nghiệp nhỏ. Giá từ 5 triệu, tư vấn miễn phí qua Zalo."
+      "title": "Phần mềm may đo & Tự động hóa AI cho doanh nghiệp | Nguyễn Hoàng Tín",
+      "description": "Hơn 9 năm xây dựng hệ thống quy mô lớn (10.000+ người dùng). Dịch vụ phần mềm may đo, tự động hóa AI, cứu hộ hệ thống & bảo trì định kỳ cho doanh nghiệp SME."
     },
     "hero": {
-      "title": "Website & phần mềm giúp cửa hàng nhỏ bán nhiều hơn",
-      "subtitle": "Làm việc trực tiếp với người làm — hơn 9 năm xây dựng hệ thống cho khu vực công và y tế.",
-      "primaryCta": "Nhắn Zalo tư vấn miễn phí",
-      "secondaryCta": "Xem dự án đã làm"
+      "title": "Phần mềm may đo & Tự động hóa AI cho doanh nghiệp",
+      "subtitle": "Hơn 9 năm kinh nghiệm xây dựng hệ thống quy mô lớn (10.000+ người dùng) trong lĩnh vực doanh nghiệp, y tế và dịch vụ công. Giúp doanh nghiệp vừa và nhỏ (SME) cắt giảm thao tác thủ công, kết nối dữ liệu rời rạc và đưa sản phẩm vào vận hành ổn định.",
+      "primaryCta": "Tư vấn giải pháp cho Doanh nghiệp",
+      "secondaryCta": "Hợp tác Kỹ thuật / Đối tác Agency"
     },
     "labels": {
       "benefits": "Bạn nhận được",
       "duration": "Thời gian",
       "example": "Xem ví dụ đã làm",
       "floatingZalo": "Nhắn Zalo",
-      "badge": "Dịch vụ freelance",
-      "featuredTitle": "Dự án tiêu biểu",
+      "badge": "Giải pháp phần mềm & AI",
+      "featuredTitle": "Hệ thống & Dự án tiêu biểu",
       "fit": "Phù hợp với",
-      "askCard": "Hỏi giá gói này qua Zalo",
-      "popular": "Phổ biến",
+      "askCard": "Tư vấn gói này qua Zalo",
+      "popular": "Đề xuất",
+      "addon": "Gói bổ trợ",
       "call": "Gọi",
       "photoAlt": "Nguyễn Hoàng Tín",
       "cv": "Xem hồ sơ năng lực"
     },
     "items": [
       {
-        "id": "website",
-        "title": "Website / landing page",
+        "id": "automation",
+        "title": "Tự động hóa & AI vận hành",
         "benefits": [
-          "Giao diện đẹp trên điện thoại",
-          "Khách tìm thấy trên Google",
-          "Nút gọi / Zalo / bản đồ",
-          "Tự sửa nội dung được"
+          "AI chatbot trả lời khách 24/7 (Zalo/FB/Web)",
+          "Tự động hóa nhập liệu, báo cáo, nhắc việc",
+          "Kết nối dữ liệu giữa các công cụ đang dùng (Google Sheets, CRM, kho, hóa đơn)"
         ],
-        "price": "Từ 5 triệu",
-        "duration": "1–2 tuần",
-        "fit": "cửa hàng, quán, doanh nghiệp cần có mặt trên Google"
-      },
-      {
-        "id": "management",
-        "title": "Phần mềm quản lý",
-        "benefits": [
-          "Quản lý đơn, kho, khách hàng tại một chỗ",
-          "Dùng trên điện thoại và máy tính",
-          "Báo cáo doanh thu",
-          "Phân quyền nhân viên"
-        ],
-        "price": "Từ 15 triệu",
-        "duration": "3–6 tuần",
-        "exampleProjectId": "solo-cafe-order",
-        "fit": "quán cà phê, cửa hàng, cơ sở dịch vụ có đơn hàng mỗi ngày",
+        "price": "Từ 6–15 triệu VND",
+        "duration": "1–3 tuần",
+        "fit": "Doanh nghiệp, đội ngũ mất nhiều giờ nhập liệu, làm báo cáo, trực tin nhắn",
         "featured": true
       },
       {
-        "id": "automation",
-        "title": "Tự động hóa & AI",
+        "id": "management",
+        "title": "Phần mềm may đo & Tích hợp hệ thống",
         "benefits": [
-          "Chatbot trả lời khách 24/7",
-          "Tự động hóa việc lặp lại (nhập liệu, báo cáo, nhắc việc)",
-          "Kết nối các công cụ đang dùng"
+          "Web/App quản lý nội bộ theo quy trình riêng",
+          "Tích hợp API (kế toán, hóa đơn điện tử, thanh toán)",
+          "Phân quyền nhân viên & báo cáo quản trị"
         ],
-        "price": "Từ 5 triệu",
-        "duration": "1–3 tuần",
-        "fit": "đội ngũ đang mất thời gian cho việc lặp lại"
+        "price": "Từ 20 triệu VND",
+        "duration": "4–8 tuần",
+        "exampleProjectId": "solo-cafe-order",
+        "fit": "Doanh nghiệp vừa (10–100 nhân sự) có quy trình đặc thù mà phần mềm đóng gói không đáp ứng"
+      },
+      {
+        "id": "rescue",
+        "title": "Cứu hộ hệ thống & Đối tác kỹ thuật",
+        "benefits": [
+          "Review kiến trúc & mã nguồn",
+          "Vá lỗi bảo mật",
+          "Tối ưu hiệu năng",
+          "Hoàn thiện và đưa hệ thống lên vận hành thật (production)"
+        ],
+        "price": "Từ 10 triệu / đợt hoặc theo tháng",
+        "duration": "Linh hoạt",
+        "fit": "Agency thiếu senior cứng, hoặc startup/chủ dự án có sản phẩm lỗi, chậm (kể cả app dựng bằng AI bị kẹt khâu triển khai)"
+      },
+      {
+        "id": "maintenance",
+        "title": "Bảo trì & Vận hành định kỳ",
+        "benefits": [
+          "Giám sát hệ thống, sao lưu dữ liệu",
+          "Sửa lỗi ưu tiên hằng tháng",
+          "Nâng cấp tính năng nhỏ theo nhu cầu"
+        ],
+        "price": "2–5 triệu VND / tháng",
+        "duration": "Theo tháng",
+        "fit": "Khách hàng sau khi kết thúc 3 tháng bảo hành",
+        "badge": "addon"
       }
     ],
+    "pricingNote": "Cần gói Hiện diện số + Chatbot thu khách (Website, Google Maps, Zalo/FB)? Liên hệ nhận báo giá từ 8 triệu VND.",
     "process": {
       "title": "Làm việc thế nào?",
       "steps": [
         {
           "title": "Trao đổi miễn phí",
-          "text": "Bạn kể nhu cầu qua Zalo hoặc gọi điện. Mình hỏi thêm để hiểu đúng việc bạn cần."
+          "text": "Bạn kể bài toán hoặc điểm nghẽn qua Zalo, email hoặc điện thoại. Mình hỏi thêm để nắm đúng phạm vi cần giải quyết."
         },
         {
           "title": "Báo giá & đề xuất rõ ràng",
-          "text": "Bạn nhận báo giá, phạm vi công việc và thời gian cụ thể trước khi bắt đầu."
+          "text": "Bạn nhận báo giá chi tiết từng hạng mục, phạm vi công việc và thời gian cụ thể trước khi bắt đầu."
         },
         {
           "title": "Làm & cập nhật tiến độ hằng tuần",
-          "text": "Mỗi tuần bạn được xem tiến độ thật và góp ý ngay khi cần."
+          "text": "Mỗi tuần bạn được xem tiến độ thật, dùng thử bản cập nhật và góp ý ngay khi cần."
         },
         {
           "title": "Bàn giao, hướng dẫn sử dụng, bảo hành",
-          "text": "Bàn giao đầy đủ, hướng dẫn bạn tự dùng và bảo hành 3 tháng."
+          "text": "Bàn giao đầy đủ mã nguồn/tài liệu, hướng dẫn đội ngũ vận hành và bảo hành 3 tháng."
         }
       ]
     },
@@ -456,31 +470,38 @@
       "items": [
         {
           "q": "Tôi không rành kỹ thuật có sao không?",
-          "a": "Không sao. Bạn chỉ cần kể việc bạn muốn làm, phần kỹ thuật mình lo và hướng dẫn bạn dùng."
+          "a": "Không sao. Bạn chỉ cần mô tả quy trình hoặc điểm nghẽn đang gặp, phần kiến trúc và kỹ thuật mình lo trọn gói và hướng dẫn đội ngũ sử dụng."
         },
         {
           "q": "Chi phí gồm những gì?",
-          "a": "Báo giá ghi rõ từng hạng mục trước khi bắt đầu, gồm cả thời gian bảo hành 3 tháng."
+          "a": "Báo giá ghi rõ từng hạng mục trước khi bắt đầu, gồm cả thời gian bảo hành 3 tháng sau khi bàn giao."
         },
         {
           "q": "Bao lâu thì xong?",
-          "a": "Website thường 1–2 tuần, phần mềm quản lý 3–6 tuần, tự động hóa 1–3 tuần, tùy độ phức tạp."
+          "a": "Tự động hóa & AI thường 1–3 tuần, phần mềm may đo 4–8 tuần, cứu hộ kỹ thuật hoặc bảo trì linh hoạt theo phạm vi."
         },
         {
           "q": "Sau bàn giao ai sửa lỗi?",
-          "a": "Mình sửa lỗi trong 3 tháng bảo hành. Sau đó vẫn hỗ trợ khi bạn cần."
+          "a": "Mình sửa lỗi trong 3 tháng bảo hành. Sau đó bạn có thể chọn gói bảo trì định kỳ 2–5 triệu VND/tháng hoặc hỗ trợ theo đợt."
         },
         {
           "q": "Thanh toán thế nào?",
-          "a": "Chia đợt theo tiến độ, thống nhất rõ trong báo giá."
+          "a": "Chia đợt theo tiến độ, thống nhất rõ từng mốc nghiệm thu trong báo giá."
         }
       ]
     },
     "cta": {
       "title": "Bắt đầu từ một tin nhắn",
-      "text": "Kể mình nghe bạn cần gì — tư vấn miễn phí.",
+      "text": "Tư vấn miễn phí qua Zalo hoặc điện thoại — trao đổi thẳng vào bài toán của bạn.",
+      "inquiryTitle": "Gửi nhanh 3 thông tin để được tư vấn sát nhu cầu:",
+      "inquiryItems": [
+        "Mô hình công việc / quy mô đội ngũ",
+        "Điểm nghẽn hoặc lỗi kỹ thuật đang gặp",
+        "Thời gian mong muốn triển khai"
+      ],
       "zalo": "Nhắn Zalo",
-      "phone": "Gọi ngay"
+      "phone": "Gọi ngay",
+      "otherChannels": "Hoặc liên hệ trực tiếp qua:"
     },
     "trust": [
       {
@@ -498,11 +519,7 @@
     ],
     "featured": [
       {
-        "projectId": "to-lua-eakar",
-        "serviceId": "website"
-      },
-      {
-        "projectId": "solo-cafe-order",
+        "projectId": "ioffice",
         "serviceId": "management"
       },
       {
@@ -512,36 +529,69 @@
       {
         "projectId": "igate",
         "serviceId": "automation"
+      },
+      {
+        "projectId": "solo-cafe-order",
+        "serviceId": "management"
       }
     ],
     "caseStudy": {
-      "projectId": "solo-cafe-order",
-      "title": "Case study: đặt món qua QR cho quán cà phê",
-      "tag": "Dự án mẫu, mình tự xây dựng",
-      "problem": "Vấn đề",
-      "solution": "Giải pháp",
-      "impact": "Lợi ích",
+      "sectionTitle": "Dự án & Giải pháp tiêu biểu",
+      "problemLabel": "Bài toán",
+      "solutionLabel": "Giải pháp",
+      "resultLabel": "Kết quả",
       "demo": "Dùng thử bản demo",
       "detail": "Xem chi tiết dự án",
-      "ask": "Hỏi giải pháp tương tự qua Zalo",
-      "shots": [
+      "ask": "Trao đổi giải pháp tương tự",
+      "cards": [
         {
-          "src": "/vibe-cafe-1.webp",
-          "width": 470,
-          "height": 973,
-          "caption": "Khách xem menu qua QR"
+          "id": "ioffice",
+          "projectId": "ioffice",
+          "tag": "Hệ thống thực tế · Khu vực công",
+          "title": "VNPT iOffice – Điều hành Văn bản",
+          "problem": "",
+          "solution": [],
+          "result": ""
         },
         {
-          "src": "/vibe-cafe-3.webp",
-          "width": 465,
-          "height": 939,
-          "caption": "Khách theo dõi đơn"
+          "id": "solo-cafe-order",
+          "projectId": "solo-cafe-order",
+          "tag": "Dự án mẫu, mình tự xây dựng",
+          "title": "Vibe Cafe Order – Đặt món qua QR",
+          "problem": "",
+          "solution": [],
+          "result": "",
+          "shots": [
+            {
+              "src": "/vibe-cafe-1.webp",
+              "width": 470,
+              "height": 973,
+              "caption": "Khách xem menu qua QR"
+            },
+            {
+              "src": "/vibe-cafe-3.webp",
+              "width": 465,
+              "height": 939,
+              "caption": "Khách theo dõi đơn"
+            },
+            {
+              "src": "/vibe-cafe-4.webp",
+              "width": 485,
+              "height": 980,
+              "caption": "Chủ quán nhận đơn"
+            }
+          ]
         },
         {
-          "src": "/vibe-cafe-4.webp",
-          "width": 485,
-          "height": 980,
-          "caption": "Chủ quán nhận đơn"
+          "id": "sme-automation-slot",
+          "tag": "Mẫu triển khai SME · Tự động hóa",
+          "title": "Tự động hóa quy trình & tích hợp dữ liệu cho SME",
+          "problem": "Đội ngũ mất nhiều giờ sao chép dữ liệu giữa Zalo/Facebook, Google Sheets và file báo cáo nội bộ.",
+          "solution": [
+            "Thiết lập luồng tự động đồng bộ tin nhắn, đơn hàng và thông tin khách về một bảng quản lý chung.",
+            "Cấu hình AI chatbot trả lời câu hỏi thường gặp 24/7 và nhắc việc tự động cho nhân viên phụ trách."
+          ],
+          "result": "Số liệu chi tiết theo từng bài toán được chia sẻ trực tiếp khi trao đổi."
         }
       ]
     }

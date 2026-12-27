@@ -49,4 +49,19 @@ test.describe('SEO files', () => {
     await page.goto('/projects/igate/?lang=en');
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${SITE}/projects/igate/`);
   });
+
+  test('structured data JSON-LD present on / (Person) and /dich-vu/ (Service + FAQPage)', async ({ page }) => {
+    await page.goto('/');
+    const homeSchemas = await page.locator('script[type="application/ld+json"]').evaluateAll((els) =>
+      els.map((e) => JSON.parse(e.textContent || '{}')['@type'])
+    );
+    expect(homeSchemas).toContain('Person');
+
+    await page.goto('/dich-vu/');
+    const svcSchemas = await page.locator('script[type="application/ld+json"]').evaluateAll((els) =>
+      els.map((e) => JSON.parse(e.textContent || '{}')['@type'])
+    );
+    expect(svcSchemas).toContain('Service');
+    expect(svcSchemas).toContain('FAQPage');
+  });
 });

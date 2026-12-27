@@ -22,9 +22,67 @@ const versions = await Promise.all(
 const projectIdsWithDetail = await getProjectIds();
 const vi = versions[0].services;
 const titles = Object.fromEntries(versions.map((v) => [v.lang, v.services.meta.title]));
+
+const siteOrigin = (Astro.site?.toString() || 'https://www.nguyenhoangtin.com').replace(/\/$/, '');
+
+const PRICE_SPECS: Record<string, { minPrice: number; maxPrice?: number }> = {
+  automation: { minPrice: 6000000, maxPrice: 15000000 },
+  management: { minPrice: 20000000 },
+  rescue: { minPrice: 10000000 },
+  maintenance: { minPrice: 2000000, maxPrice: 5000000 }
+};
+
+const serviceJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: vi.hero.title,
+  description: vi.meta.description,
+  serviceType: 'Custom Software Development & AI Automation',
+  url: `${siteOrigin}/dich-vu/`,
+  areaServed: 'VN',
+  provider: {
+    '@type': 'Person',
+    name: 'Nguyễn Hoàng Tín',
+    alternateName: 'Tin Nguyen',
+    url: `${siteOrigin}/`,
+    telephone: CONTACT.phone,
+    email: CONTACT.emailHref
+  },
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Dịch vụ phần mềm & Tự động hóa AI',
+    itemListElement: (vi.items || []).map((item: { id: string; title: string; fit?: string; price: string }) => ({
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Service',
+        name: item.title,
+        description: item.fit || item.title
+      },
+      priceSpecification: {
+        '@type': 'PriceSpecification',
+        priceCurrency: 'VND',
+        ...(PRICE_SPECS[item.id] || {}),
+        description: item.price
+      }
+    }))
+  }
+};
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: (vi.faq?.items || []).map((item: { q: string; a: string }) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a
+    }
+  }))
+};
 ---
 
-<BaseLayout title={vi.meta.title} description={vi.meta.description} ogImage="/og-dich-vu.png">
+<BaseLayout title={vi.meta.title} description={vi.meta.description} ogImage="/og-dich-vu.png" jsonLd={[serviceJsonLd, faqJsonLd]}>
   <main class="services-page" data-titles={JSON.stringify(titles)}>
     <!-- This page is for clients; its only way to the profile (the home page, hồ sơ năng lực) is this link -->
     <header class="svc-topbar">

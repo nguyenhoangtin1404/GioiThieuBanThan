@@ -4,11 +4,28 @@ import Hero from '@components/Hero.astro';
 import Projects from '@components/Projects.astro';
 import Timeline from '@components/Timeline.astro';
 import ContactCard from '@components/ContactCard.astro';
+import { CONTACT } from '../config/contact';
+
+const siteOrigin = (Astro.site?.toString() || 'https://www.nguyenhoangtin.com').replace(/\/$/, '');
+
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Nguyễn Hoàng Tín',
+  alternateName: 'Tin Nguyen',
+  jobTitle: 'Technical Lead · Full-Stack Developer',
+  url: `${siteOrigin}/`,
+  image: `${siteOrigin}/avatar-512.webp`,
+  email: CONTACT.emailHref,
+  telephone: CONTACT.phone,
+  sameAs: [CONTACT.githubHref, CONTACT.telegramHref]
+};
 ---
 
 <BaseLayout
   title="Nguyễn Hoàng Tín — Technical Lead · Full‑Stack Developer"
   description="Portfolio của Nguyễn Hoàng Tín (Tin Nguyen): Technical Lead (Full-stack) tại DSF Software, hơn 9 năm xây dựng hệ thống cho khu vực công và y tế."
+  jsonLd={personJsonLd}
 >
   <div id="fullpage">
     <!-- Section 1: Hero -->

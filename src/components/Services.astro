@@ -13,6 +13,7 @@ interface ServiceItem {
   exampleProjectId?: string;
   fit?: string;
   featured?: boolean;
+  badge?: string;
 }
 
 interface Props {
@@ -34,7 +35,9 @@ const serviceTitles = Object.fromEntries(items.map((i) => [i.id, i.title]));
 const GLYPHS: Record<string, string> = {
   website: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
   management: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/>',
-  automation: '<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 17h5"/>'
+  automation: '<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 17h5"/>',
+  rescue: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+  maintenance: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>'
 };
 const CHECK = '<path d="m5 12.5 4.5 4.5L19 7.5"/>';
 ---
@@ -47,7 +50,7 @@ const CHECK = '<path d="m5 12.5 4.5 4.5L19 7.5"/>';
       <p class="svc-subtitle">{s.hero.subtitle}</p>
       <div class="svc-actions">
         <a class="svc-btn svc-btn--primary svc-zalo" href={CONTACT.zaloHref} {...external}>{s.hero.primaryCta}</a>
-        <a class="svc-btn svc-btn--ghost svc-projects" href={`#du-an-tieu-bieu-${lang}`}>{s.hero.secondaryCta}</a>
+        <a class="svc-btn svc-btn--ghost svc-projects" href={`#goi-cuu-ho-${lang}`}>{s.hero.secondaryCta}</a>
       </div>
       <ul class="svc-trust">
         {(s.trust || []).map((t: { value: string; label: string }) => (
@@ -66,36 +69,44 @@ const CHECK = '<path d="m5 12.5 4.5 4.5L19 7.5"/>';
     </div>
   </section>
 
-  <section class="svc-list">
-    {items.map((item) => (
-      <article class={item.featured ? 'svc-card svc-card--popular' : 'svc-card'} data-service-id={item.id}>
-        {item.featured && <span class="svc-popular">{s.labels.popular}</span>}
-        <span class="svc-glyph">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={GLYPHS[item.id] || GLYPHS.website} />
-        </span>
-        <h2>{item.title}</h2>
-        {item.fit && <p class="svc-fit"><strong>{s.labels.fit}:</strong> {item.fit}</p>}
-        <p class="svc-label">{s.labels.benefits}</p>
-        <ul class="svc-benefits">
-          {item.benefits.map((b) => (
-            <li>
-              <span class="svc-glyph svc-glyph--sm">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={CHECK} />
-              </span>
-              <span>{b}</span>
-            </li>
-          ))}
-        </ul>
-        <div class="svc-meta">
-          <span class="svc-price">{item.price}</span>
-          <span class="svc-duration">{s.labels.duration}: {item.duration}</span>
-        </div>
-        {item.exampleProjectId && projectIdsWithDetail.includes(item.exampleProjectId) && (
-          <a class="svc-example" href={`/projects/${item.exampleProjectId}/?lang=${lang}`}>{s.labels.example} →</a>
-        )}
-        <a class="svc-btn svc-btn--ghost svc-ask" href={CONTACT.zaloHref} {...external}>{s.labels.askCard}</a>
-      </article>
-    ))}
+  <section class="svc-pricing">
+    <div class="svc-list">
+      {items.map((item) => (
+        <article
+          id={item.id === 'rescue' ? `goi-cuu-ho-${lang}` : undefined}
+          class={item.featured ? 'svc-card svc-card--popular' : 'svc-card'}
+          data-service-id={item.id}
+        >
+          {item.featured && <span class="svc-popular">{s.labels.popular}</span>}
+          {!item.featured && item.badge === 'addon' && <span class="svc-addon">{s.labels.addon}</span>}
+          <span class="svc-glyph">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={GLYPHS[item.id] || GLYPHS.website} />
+          </span>
+          <h2>{item.title}</h2>
+          {item.fit && <p class="svc-fit"><strong>{s.labels.fit}:</strong> {item.fit}</p>}
+          <p class="svc-label">{s.labels.benefits}</p>
+          <ul class="svc-benefits">
+            {item.benefits.map((b) => (
+              <li>
+                <span class="svc-glyph svc-glyph--sm">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={CHECK} />
+                </span>
+                <span>{b}</span>
+              </li>
+            ))}
+          </ul>
+          <div class="svc-meta">
+            <span class="svc-price">{item.price}</span>
+            <span class="svc-duration">{s.labels.duration}: {item.duration}</span>
+          </div>
+          {item.exampleProjectId && projectIdsWithDetail.includes(item.exampleProjectId) && (
+            <a class="svc-example" href={`/projects/${item.exampleProjectId}/?lang=${lang}`}>{s.labels.example} →</a>
+          )}
+          <a class="svc-btn svc-btn--ghost svc-ask" href={CONTACT.zaloHref} {...external}>{s.labels.askCard}</a>
+        </article>
+      ))}
+    </div>
+    {s.pricingNote && <p class="svc-pricing-note">{s.pricingNote}</p>}
   </section>
 
   <ServicesFeatured items={featured} title={s.labels.featuredTitle} serviceTitles={serviceTitles} lang={lang} />
@@ -144,9 +155,24 @@ const CHECK = '<path d="m5 12.5 4.5 4.5L19 7.5"/>';
   <section class="svc-cta">
     <h2 class="svc-title">{s.cta.title}</h2>
     <p>{s.cta.text}</p>
+    {s.cta.inquiryItems && s.cta.inquiryItems.length > 0 && (
+      <div class="svc-inquiry">
+        <p class="svc-inquiry-title">{s.cta.inquiryTitle}</p>
+        <ol class="svc-inquiry-list">
+          {s.cta.inquiryItems.map((item: string) => (
+            <li>{item}</li>
+          ))}
+        </ol>
+      </div>
+    )}
     <div class="svc-actions">
       <a class="svc-btn svc-btn--primary svc-zalo" href={CONTACT.zaloHref} {...external}>{s.cta.zalo}</a>
       <a class="svc-btn svc-btn--ghost svc-phone" href={CONTACT.phoneHref}><span>{s.cta.phone} · <span class="svc-phone-number">{CONTACT.phone}</span></span></a>
+    </div>
+    <div class="svc-cta-alt">
+      <span>{s.cta.otherChannels}</span>
+      <a class="svc-alt-link" href={CONTACT.emailHref}>Email: {CONTACT.email}</a>
+      <a class="svc-alt-link" href={CONTACT.telegramHref} {...external}>Telegram: {CONTACT.telegram}</a>
     </div>
   </section>
 </article>
@@ -180,16 +206,16 @@ const CHECK = '<path d="m5 12.5 4.5 4.5L19 7.5"/>';
   /* Two columns like the home Hero: text left, the owner's photo right */
   .svc-hero {
     display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
     gap: clamp(2rem, 5vw, 4rem);
     align-items: center;
   }
 
   .svc-hero h1 {
-    font-size: clamp(2rem, 3.4vw, 2.75rem);
+    font-size: clamp(1.85rem, 2.7vw, 2.25rem);
     line-height: 1.15;
     margin: 0 0 1rem;
-    max-width: 22ch;
+    max-width: 28ch;
     overflow-wrap: anywhere;
   }
 
@@ -266,12 +292,15 @@ const CHECK = '<path d="m5 12.5 4.5 4.5L19 7.5"/>';
 
     /* Tight vertical rhythm so the first price clears the contact bar on a 360x740 phone */
     .svc-badge {
-      margin-bottom: 0.75rem;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.8rem;
+      margin-bottom: 0.35rem;
     }
 
     .svc-hero h1 {
-      font-size: clamp(1.6rem, 7vw, 2rem);
-      margin-bottom: 0.75rem;
+      font-size: clamp(1.3rem, 5.5vw, 1.8rem);
+      line-height: 1.15;
+      margin-bottom: 0.35rem;
     }
 
     /* One line that scrolls inside itself, never the page; the third stat peeks in
@@ -280,7 +309,7 @@ const CHECK = '<path d="m5 12.5 4.5 4.5L19 7.5"/>';
       flex-wrap: nowrap;
       overflow-x: auto;
       gap: 1rem;
-      margin-top: 0.5rem;
+      margin-top: 0.3rem;
       scroll-snap-type: x mandatory;
       scrollbar-width: none;
       -webkit-mask-image: linear-gradient(90deg, #000 80%, transparent);
@@ -301,7 +330,7 @@ const CHECK = '<path d="m5 12.5 4.5 4.5L19 7.5"/>';
     }
 
     .svc-trust-value {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
     }
 
     .svc-trust-label {
@@ -315,11 +344,22 @@ const CHECK = '<path d="m5 12.5 4.5 4.5L19 7.5"/>';
 
     /* Only the hero sits closer to the cards, so the first price clears the contact bar */
     .svc-hero {
-      margin-bottom: -0.75rem;
+      margin-bottom: -1.35rem;
     }
 
     .svc-hero .svc-actions {
-      gap: 0.5rem;
+      gap: 0.35rem;
+    }
+
+    .svc-hero .svc-btn {
+      padding: 0.85rem 1rem;
+      font-size: 0.95rem;
+    }
+
+    .svc-hero .svc-btn.svc-projects {
+      min-height: 44px;
+      padding: 0.55rem 0.9rem;
+      font-size: 0.9rem;
     }
 
   }
@@ -424,10 +464,17 @@ const CHECK = '<path d="m5 12.5 4.5 4.5L19 7.5"/>';
     gap: 1.25rem;
   }
 
-  @media (min-width: 1024px) {
+  @media (min-width: 768px) {
     .svc-list {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
     }
+  }
+
+  .svc-pricing-note {
+    margin: 1rem 0 0;
+    font-size: 0.95rem;
+    color: var(--muted);
+    text-align: center;
   }
 
   .svc-card {
@@ -517,6 +564,18 @@ const CHECK = '<path d="m5 12.5 4.5 4.5L19 7.5"/>';
     border-radius: 999px;
     background: linear-gradient(135deg, var(--accent), #6366f1);
     color: #010409;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .svc-addon {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    background: rgba(14, 165, 233, 0.12);
+    color: #0369a1;
     font-size: 0.8rem;
     font-weight: 700;
   }
@@ -693,16 +752,71 @@ const CHECK = '<path d="m5 12.5 4.5 4.5L19 7.5"/>';
   }
 
   .svc-cta p {
-    margin: 0 0 1.5rem;
+    margin: 0 0 1.25rem;
     font-size: 1.05rem;
+  }
+
+  .svc-inquiry {
+    margin: 0 0 1.5rem;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(14, 165, 233, 0.18);
+  }
+
+  .svc-inquiry-title {
+    margin: 0 0 0.5rem !important;
+    font-weight: 700;
+    font-size: 0.98rem !important;
+    color: var(--text);
+  }
+
+  .svc-inquiry-list {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .svc-inquiry-list li {
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .svc-cta-alt {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.25rem;
+    margin-top: 1.25rem;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+
+  .svc-alt-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #0369a1;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .svc-alt-link:hover {
+    text-decoration: underline;
   }
 
   /* Mobile card layout; after the base .svc-card rules so it wins */
   @media (max-width: 767px) {
+    .svc-cta-alt {
+      display: none;
+    }
+
     .svc-subtitle {
-      font-size: 1rem;
-      line-height: 1.55;
-      margin-bottom: 1rem;
+      font-size: 0.85rem;
+      line-height: 1.35;
+      margin-bottom: 0.45rem;
     }
 
     /* Card: icon beside the title, then the price, then the details */
@@ -711,8 +825,8 @@ const CHECK = '<path d="m5 12.5 4.5 4.5L19 7.5"/>';
       grid-template-columns: auto 1fr;
       align-items: center;
       justify-items: start;
-      column-gap: 0.75rem;
-      padding: 1.25rem;
+      gap: 0.35rem 0.75rem;
+      padding: 0.85rem 1rem;
     }
 
     .svc-card > * {
@@ -730,7 +844,7 @@ const CHECK = '<path d="m5 12.5 4.5 4.5L19 7.5"/>';
 
     .svc-card > .svc-meta {
       order: 1;
-      margin-top: 0.25rem;
+      margin-top: 0.1rem;
     }
 
     .svc-card > .svc-fit { order: 2; }
@@ -740,10 +854,11 @@ const CHECK = '<path d="m5 12.5 4.5 4.5L19 7.5"/>';
     .svc-card > .svc-ask { order: 6; }
 
     /* In the flow on its own row, so it never covers the title */
-    .svc-card > .svc-popular {
+    .svc-card > .svc-popular,
+    .svc-card > .svc-addon {
       position: static;
       order: -1;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.1rem;
     }
   }
 </style>
